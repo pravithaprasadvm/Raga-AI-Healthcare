@@ -124,7 +124,7 @@ export default function Analytics() {
         </div>
 
         {/* Resource Utilization Pie Chart */}
-        <div className={`glass-panel ${styles.chartBox}`} style={{ gridColumn: '1 / -1', height: '300px', flexDirection: 'row', alignItems: 'center' }}>
+        <div className={`glass-panel ${styles.chartBox} ${styles.resourcePieCard}`}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
              <div className={styles.chartTitle}>Resource Utilization</div>
              <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Real-time percentage breakdown of active physical resources in the facility.</p>

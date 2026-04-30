@@ -1,20 +1,27 @@
 import { useLocation } from 'react-router-dom';
-import { Bell, Search } from 'lucide-react';
+import { Bell, Search, Menu } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { NotificationService } from '../../services/NotificationService';
+import { useUIStore } from '../../store/useUIStore';
 import styles from './Layout.module.css';
 
 export default function Topbar() {
   const location = useLocation();
   const user = useAuthStore(state => state.user);
+  const toggleSidebar = useUIStore(state => state.toggleSidebar);
 
   // Simple breadcrumb generation logic
   const currentPath = location.pathname.split('/')[1] || 'dashboard';
 
   return (
     <header className={styles.topbar}>
-      <div className={styles.breadcrumb}>
-        {currentPath}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div className={`${styles.iconBtn} ${styles.hamburgerBtn}`} onClick={toggleSidebar}>
+          <Menu size={20} />
+        </div>
+        <div className={styles.breadcrumb}>
+          {currentPath}
+        </div>
       </div>
 
       <div className={styles.topbarRight}>

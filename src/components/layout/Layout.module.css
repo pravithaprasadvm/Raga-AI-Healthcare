@@ -201,3 +201,67 @@
   overflow-y: auto;
   z-index: 1;
 }
+
+.hamburgerBtn {
+  display: none;
+}
+
+.closeSidebarBtn {
+  display: none;
+}
+
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9;
+  opacity: 0;
+  transition: var(--transition-normal);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hamburgerBtn {
+    display: flex;
+  }
+  
+  .closeSidebarBtn {
+    display: flex;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .sidebar {
+    position: fixed;
+    height: 100%;
+    left: -260px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  }
+  
+  .sidebarOpen {
+    left: 0;
+  }
+
+  .sidebarOverlayOpen {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  .topbar {
+    padding: 0 16px;
+  }
+
+  /* Optional: hide some user info on very small screens */
+  .userInfo {
+    display: none;
+  }
+
+  .contentArea {
+    padding: 16px;
+  }
+}

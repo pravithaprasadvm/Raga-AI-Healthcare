@@ -169,3 +169,22 @@
 .listItem:hover {
   background: var(--surface-hover);
 }
+
+@media (max-width: 768px) {
+  .actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .listHeader {
+    display: none; /* Hide header on mobile, stack items instead */
+  }
+  .listItem {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+    position: relative;
+  }
+}

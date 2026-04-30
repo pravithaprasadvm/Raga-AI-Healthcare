@@ -78,3 +78,26 @@
   font-size: 16px;
   font-weight: 600;
 }
+
+.resourcePieCard {
+  grid-column: 1 / -1; 
+  height: 300px; 
+  flex-direction: row; 
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chartBox {
+    height: 300px;
+  }
+
+  .resourcePieCard {
+    flex-direction: column;
+    height: auto;
+    min-height: 400px;
+  }
+}
