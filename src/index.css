@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Brand Colors - Healthcare Blue / Cyan */
+  --primary: hsl(190, 90%, 50%);
+  --primary-glow: hsla(190, 90%, 50%, 0.4);
+  --secondary: hsl(270, 80%, 60%);
+  
+  /* Status Colors */
+  --success: hsl(140, 70%, 45%);
+  --warning: hsl(35, 90%, 55%);
+  --danger: hsl(350, 80%, 55%);
+
+  /* Dark Theme Surfaces */
+  --bg-main: hsl(220, 30%, 8%);
+  --surface-0: hsl(220, 30%, 12%);
+  --surface-1: hsl(220, 25%, 15%);
+  --surface-2: hsl(220, 25%, 20%);
+  --surface-hover: hsl(220, 25%, 25%);
+
+  /* Text Colors */
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(220, 20%, 70%);
+  --text-muted: hsl(220, 15%, 50%);
+
+  /* Borders & Shadows */
+  --border-light: hsla(0, 0%, 100%, 0.1);
+  --border-focus: hsla(190, 90%, 50%, 0.5);
+  
+  /* Glassmorphism */
+  --glass-bg: hsla(220, 30%, 15%, 0.7);
+  --glass-border: hsla(0, 0%, 100%, 0.08);
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Animation */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* Css Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Global Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
